@@ -2055,7 +2055,7 @@ async function ttsAudioNext(k,txt){const p=vPaid(),v=vVoice(p),i=tts.i;let b;tts
  tts.wait=0;if(k!=tts.tok||!tts.on)return;const a=ttsAud||(ttsAud=new Audio());if(ttsUrl)URL.revokeObjectURL(ttsUrl);ttsUrl=URL.createObjectURL(b);a.src=ttsUrl;a.playbackRate=ttsRate();try{a.preservesPitch=true}catch(e){}
  a.ontimeupdate=()=>{if(k==tts.tok&&a.duration){tts.ci=Math.round(txt.length*a.currentTime/a.duration);ttsUi()}};a.onended=()=>{if(k!=tts.tok||!tts.on)return;tts.i++;ttsNext()};a.onerror=()=>{if(k!=tts.tok||!tts.on)return;tts.i++;ttsNext()};
  try{await a.play()}catch(e){if(k!=tts.tok)return;tts.on=0;ttsPosSave();ttsUi();toast('Touche ▶ pour lancer la lecture');return}
- ttsUi();for(const j of[i+1,i+2])if(tts.ch[j])vAudio(p,v,tts.ch[j].t).catch(()=>{})}
+ msMeta();msState();ttsUi();for(const j of[i+1,i+2,i+3])if(tts.ch[j])vAudio(p,v,tts.ch[j].t).catch(()=>{})}
 /* Essayer une voix */
 const VSAMPLE='Bonjour ! Voici comment je lirai tes synthèses. Tu peux choisir la voix qui te plaît le plus.';
 async function vTry(p,v){ttsCancel();if(p=='dev'){if(!ttsDevOK())return toast('Pas de voix sur cet appareil');const V=speechSynthesis.getVoices().find(x=>x.name==v),u=new SpeechSynthesisUtterance(VSAMPLE);if(V){u.voice=V;u.lang=V.lang}else u.lang='fr-FR';u.rate=ttsRate();speechSynthesis.speak(u);return}
@@ -2140,7 +2140,7 @@ function ttsUi(){const e=tts.id&&document.querySelector('.ttsbx[data-id="'+CSS.e
 function ttsMark(){const z=document.querySelector('.synt'),bx=document.getElementById('ttsbox');if(!z||!bx)return;const me=bx.dataset.id==tts.id&&ttsAct(),B=z.querySelectorAll(':scope > p, :scope li'),c=tts.ch[tts.i],cur=me&&c?c.k:-2;
  z.classList.toggle('rd',!!me);let el=null;B.forEach((e,i)=>{const on=me&&i==cur,dn=me&&i<cur;e.classList.toggle('ton',on);e.classList.toggle('tdn',dn);if(on)el=e});
  if(el&&tts.on&&z.dataset.k!=cur){z.dataset.k=cur;const r=el.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:'smooth'})}if(!me)delete z.dataset.k}
-function ttsNext(){const k=++tts.tok;tts.ci=0;if(!tts.on){ttsPosSave();return ttsUi()}if(tts.i>=tts.ch.length){tts.on=0;tts.end=1;tts.i=0;ttsPosSave();return ttsUi()}ttsPosSave();
+function ttsNext(){const k=++tts.tok;tts.ci=0;if(!tts.on){ttsPosSave();return ttsUi()}if(tts.i>=tts.ch.length){tts.on=0;tts.end=1;tts.i=0;ttsPosSave();msState('none');return ttsUi()}ttsPosSave();
  if(vPaid())return ttsAudioNext(k,tts.ch[tts.i].t);if(!ttsDevOK()){tts.on=0;ttsPosSave();return ttsUi()}
  const txt=tts.ch[tts.i].t,u=new SpeechSynthesisUtterance(txt),v=ttsVoice();u.lang=v?v.lang:'fr-FR';if(v)u.voice=v;u.rate=ttsRate();
  u.onboundary=ev=>{if(k==tts.tok&&ev&&ev.charIndex>=0){tts.ci=Math.min(ev.charIndex,txt.length);ttsUi()}};
@@ -2157,11 +2157,24 @@ function ttsMute(er){if(ttsMuteSaid)return toast('Pas de son : touche ▶ pour r
 function ttsJump(t){const z=t.closest&&t.closest('.synt'),bx=document.getElementById('ttsbox');if(!z||!bx||!ttsOK())return 0;if(getSelection&&String(getSelection()).length>1)return 0;
  const B=[...z.querySelectorAll(':scope > p, :scope li')],blk=t.closest('.synt > p, .synt li'),k=B.indexOf(blk);if(k<0)return 0;const b=IT(bx.dataset.id);if(!b||!b.syn)return 0;
  ttsLoad(b);const i=tts.ch.findIndex(c=>c.k==k);if(i<0)return 0;if(!tts.on&&!vAsk(b))return 1;ttsUnlock();ttsCancel();tts.tok++;tts.end=0;tts.i=i;tts.ci=0;tts.on=1;ttsNext();return 1}
-function ttsPlay(b){if(!ttsOK())return toast('Lecture à voix haute impossible sur ce navigateur');if(!b.syn)return;ttsLoad(b);if(tts.end){tts.end=0;tts.i=0}if(!vAsk(b))return;ttsUnlock();if(isIOS()&&!vPaid())iosWake();ttsCancel();tts.on=1;ttsNext()}
-function ttsPause(){if(!tts.on)return;tts.on=0;tts.tok++;tts.ci=0;ttsCancel();ttsPosSave();ttsUi()}
-function ttsStop(){tts.on=0;tts.tok++;tts.ci=0;tts.i=0;tts.end=0;ttsCancel();ttsPosSave();ttsUi()}
+function ttsPlay(b){if(!ttsOK())return toast('Lecture à voix haute impossible sur ce navigateur');if(!b.syn)return;ttsLoad(b);if(tts.end){tts.end=0;tts.i=0}if(!vAsk(b))return;ttsUnlock();if(isIOS()&&!vPaid())iosWake();ttsCancel();tts.on=1;ttsNext();ttsFreeSay()}
+function ttsPause(){if(!tts.on)return;tts.on=0;tts.tok++;tts.ci=0;ttsCancel();ttsPosSave();ttsUi();msState()}
+function ttsStop(){tts.on=0;tts.tok++;tts.ci=0;tts.i=0;tts.end=0;ttsCancel();ttsPosSave();ttsUi();msState('none')}
+/* Notification et écran verrouillé : couverture du livre, ⏪ 10 s, ⏯, ⏹ (voix naturelles seulement) */
+const msOK=()=>'mediaSession' in navigator;let msArt={id:'',src:''};
+function msCover(it){return new Promise(ok=>{const W=512,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d'),noPic=()=>{g.fillStyle='#ff8800';g.fillRect(0,0,W,W);g.font='260px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('📖',W/2,W/2+14);ok(c.toDataURL('image/png'))};const src=it&&picOf(it);if(!src)return noPic();
+ const im=new Image();if(!/^data:/.test(src))im.crossOrigin='anonymous';im.onload=()=>{try{const h=W,w=Math.min(W,im.width*h/im.height),t=document.createElement('canvas');t.width=t.height=1;const tg=t.getContext('2d');tg.drawImage(im,0,0,1,1);const d=tg.getImageData(0,0,1,1).data;g.fillStyle='rgb('+d[0]+','+d[1]+','+d[2]+')';g.fillRect(0,0,W,W);g.drawImage(im,(W-w)/2,0,w,h);ok(c.toDataURL('image/jpeg',.85))}catch(e){ok(src)}};im.onerror=()=>noPic();im.src=src})}
+async function msMeta(){if(!msOK()||!tts.id)return;const it=TTI(tts.id),b=it&&IT(String(tts.id).replace(/~r$/,''))||it;if(!b)return;if(msArt.id!=b.id){msArt={id:b.id,src:''};msArt.src=await msCover(b)}
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(b),artist:[b.kind=='b'?auOf(b):'',/~r$/.test(String(tts.id))?'résumé':'synthèse'].filter(Boolean).join(' · '),album:'Mes séries',artwork:msArt.src?[{src:msArt.src,sizes:'512x512',type:/^data:image\/png/.test(msArt.src)?'image/png':'image/jpeg'}]:[]})}catch(e){}}
+function msState(x){if(!msOK())return;try{navigator.mediaSession.playbackState=x||(tts.on?'playing':'paused')}catch(e){}}
+function msBack(){const a=ttsAud;if(!vPaid()||!a)return;if(a.currentTime>=10||tts.i==0){a.currentTime=Math.max(0,a.currentTime-10);return}tts.i=Math.max(0,tts.i-1);tts.ci=0;if(tts.on){ttsCancel();tts.on=1;ttsNext()}else ttsPosSave()}
+function msInit(){if(!msOK())return;const H={play:()=>{const b=tts.id&&TTI(tts.id);if(b&&!tts.on){ttsUnlock();if(tts.end){tts.end=0;tts.i=0}ttsCancel();tts.on=1;ttsNext()}},pause:()=>ttsPause(),stop:()=>{ttsStop();try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}},seekbackward:()=>msBack(),seekforward:null,previoustrack:null,nexttrack:null,seekto:null};
+ for(const[k,f]of Object.entries(H))try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}}
+msInit();
+/* Voix gratuite du téléphone : pas de lecture en arrière-plan (limite des navigateurs) ; on le dit une seule fois */
+function ttsFreeSay(){if(vPaid()||S.ttsBgSaid)return;S.ttsBgSaid=1;save();noteShow('<b>🔊 Bon à savoir</b><p>Avec la <b>voix gratuite du téléphone</b>, la lecture s’arrête quand tu changes d’appli ou que l’écran s’éteint : les navigateurs ne permettent pas mieux.</p><p>Pour écouter en arrière-plan, avec la couverture et les boutons ⏪ 10 s · ⏯ · ⏹ dans les notifications, choisis une <b>voix naturelle</b> avec la roue dentée ⚙ du lecteur. Google Cloud est gratuit jusqu’à environ 1 million de lettres par mois.</p>')}
 /* La fiche n'est plus à l'écran (autre page, écran éteint, autre appli) : pause */
-function ttsCheck(){if(tts.on&&(document.hidden||!document.querySelector('.ttsbx[data-id="'+CSS.escape(tts.id)+'"]')))ttsPause()}
+function ttsCheck(){if(!tts.on)return;if(document.hidden){if(!vPaid())ttsPause();return}if(!document.querySelector('.ttsbx[data-id="'+CSS.escape(tts.id)+'"]'))ttsPause()}
 async function synShare(b){const y=b.syn;if(!y)return;const who=y.s=='ia'?'par '+(y.by=='gm'?'Gemini':'une IA')+' (intelligence artificielle)':'par moi';
  const body=synPlain(y);
  const t='📖 '+nm(b)+(auOf(b)?' – '+auOf(b):'')+'\n📝 Synthèse rédigée '+(y.d?'le '+fd(y.d)+' ':'')+who+'\n\n'+body;
