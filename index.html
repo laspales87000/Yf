@@ -1635,7 +1635,7 @@ async function addTv(tid,name,quiet){const fromAdd=!!view.add&&!quiet;
   if(x){id=String((x.externals&&x.externals.thetvdb)||'tm'+x.id);const old=S.shows[id]||Object.values(S.shows).find(s=>s.tm==x.id);if(old){if(!old.tmdbtv){old.tmdbtv=+tid;old.mod=Date.now();save();render()}return toast('Déjà dans ta liste')}sh=S.shows[id]={id,tm:+x.id,name:'',sum:'',fav:0,ad:Date.now(),mod:Date.now(),eps:[],tmdbtv:+tid};await syncShow(sh)}
   else{id='t'+tid;sh=S.shows[id]={id,src:'tmdb',tmdbtv:+tid,name:(d&&d.name)||name,sum:'',fav:0,ad:Date.now(),mod:Date.now(),eps:[]};await syncTmdbTv(sh)}
   logEv(sh,'Série ajoutée');if(view.open=='ps'+tid){view.open=id;view.s=null;view.tab=null}toast('Série ajoutée')}catch(e){toast('Connexion impossible')}save();{const y=scrollY;render();if(fromAdd)scrollTo(0,y)}}
-const VER='1.4';
+const VER='1.5';
 function fmtDate(d,k){if(!d)return'';k=k||S.dfmt||'dmy2';const y=d.slice(0,4),m=d.slice(5,7),da=d.slice(8,10);
  return k=='dmy4'?da+'/'+m+'/'+y:k=='mdy2'?m+'/'+da+'/'+y.slice(2):k=='ymd'?y+'-'+m+'-'+da:k=='loc'?new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString(LOCL()):da+'/'+m+'/'+y.slice(2)}
 const ARTS={fr:/^(?:(?:le|la|les|un|une|des)\s+|l['’]\s*)/i,en:/^(?:the|a|an)\s+/i,es:/^(?:el|la|los|las|un|una|unos|unas)\s+/i,it:/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|l['’]\s*)/i,de:/^(?:der|die|das|ein|eine)\s+/i,pt:/^(?:o|a|os|as|um|uma)\s+/i,nl:/^(?:de|het|een)\s+/i};
