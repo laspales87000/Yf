@@ -2161,11 +2161,12 @@ function ttsPlay(b){if(!ttsOK())return toast('Lecture à voix haute impossible s
 function ttsPause(){if(!tts.on)return;tts.on=0;tts.tok++;tts.ci=0;ttsCancel();kaOff();ttsPosSave();ttsUi();msState()}
 function ttsStop(){tts.on=0;tts.tok++;tts.ci=0;tts.i=0;tts.end=0;ttsCancel();kaOff();ttsPosSave();ttsUi();msState('none')}
 /* Notification et écran verrouillé : couverture du livre, ⏪ 10 s, ⏯, ⏹ (voix naturelles seulement) */
-const msOK=()=>'mediaSession' in navigator;let msArt={id:'',src:''};
-function msCover(it){return new Promise(ok=>{const W=512,c=document.createElement('canvas');c.width=c.height=W;const g=c.getContext('2d'),noPic=()=>{g.fillStyle='#ff8800';g.fillRect(0,0,W,W);g.font='260px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('📖',W/2,W/2+14);ok(c.toDataURL('image/png'))};const src=it&&picOf(it);if(!src)return noPic();
- const im=new Image();if(!/^data:/.test(src))im.crossOrigin='anonymous';im.onload=()=>{try{const h=W,w=Math.min(W,im.width*h/im.height),t=document.createElement('canvas');t.width=t.height=1;const tg=t.getContext('2d');tg.drawImage(im,0,0,1,1);const d=tg.getImageData(0,0,1,1).data;g.fillStyle='rgb('+d[0]+','+d[1]+','+d[2]+')';g.fillRect(0,0,W,W);g.drawImage(im,(W-w)/2,0,w,h);ok(c.toDataURL('image/jpeg',.85))}catch(e){ok(src)}};im.onerror=()=>noPic();im.src=src})}
-async function msMeta(){if(!msOK()||!tts.id)return;const it=TTI(tts.id),b=it&&IT(String(tts.id).replace(/~r$/,''))||it;if(!b)return;if(msArt.id!=b.id){msArt={id:b.id,src:''};msArt.src=await msCover(b)}
- try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(b),artist:[b.kind=='b'?auOf(b):'',/~r$/.test(String(tts.id))?'résumé':'synthèse'].filter(Boolean).join(' · '),album:'Mes séries',artwork:msArt.src?[{src:msArt.src,sizes:'512x512',type:/^data:image\/png/.test(msArt.src)?'image/png':'image/jpeg'}]:[]})}catch(e){}}
+const msOK=()=>'mediaSession' in navigator;
+/* Image de la notification : le téléphone n'affiche que de vraies adresses d'images (pas d'image fabriquée dans l'appli) :
+   la couverture du livre, ou img/livre.png (📖 sur fond orange) */
+function msCover(it){let src=it&&picOf(it)||'';src=String(src).replace(/^http:\/\//,'https://');return/^https:\/\//.test(src)?src:new URL('img/livre.png',location.href).href}
+async function msMeta(){if(!msOK()||!tts.id)return;const it=TTI(tts.id),b=it&&IT(String(tts.id).replace(/~r$/,''))||it;if(!b)return;const src=msCover(b),png=/\.png($|\?)/.test(src);
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(b),artist:[b.kind=='b'?auOf(b):'',/~r$/.test(String(tts.id))?'résumé':'synthèse'].filter(Boolean).join(' · '),album:'Mes séries',artwork:[96,128,256,512].map(n=>({src,sizes:n+'x'+n,...(png?{type:'image/png'}:{})}))})}catch(e){}}
 function msState(x){if(!msOK())return;try{navigator.mediaSession.playbackState=x||(tts.on?'playing':'paused')}catch(e){}}
 /* Fond silencieux continu pendant l'écoute (voix naturelles) : entre deux morceaux, le téléphone garde la lecture « active »,
    donc il continue en arrière-plan et garde les commandes dans la notification */
