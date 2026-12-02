@@ -1,16 +1,28 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Ouverture du carnet</title>
-<style>body{font-family:system-ui,sans-serif;background:#fff;color:#222;margin:0;padding:32px 16px;text-align:center}@media(prefers-color-scheme:dark){body{background:#121212;color:#eee}}
-p{max-width:420px;margin:12px auto;line-height:1.4}.m{color:#888;font-size:14px}code{word-break:break-all;font-size:12px}</style></head>
-<body><p>📓 Ouverture du carnet dans le navigateur…</p><p class="m" id="m"></p>
+<meta name="referrer" content="no-referrer"><title>Ouvrir le carnet</title>
+<style>:root{--bg:#fff;--tx:#222;--mu:#777;--ac:#ff8800}@media(prefers-color-scheme:dark){:root{--bg:#121212;--tx:#eee;--mu:#aaa}}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);margin:0;padding:28px 16px;text-align:center}
+p,ol{max-width:420px;margin:12px auto;line-height:1.45}ol{text-align:left;padding-left:22px}.m{color:var(--mu);font-size:14px}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:14px 20px;font:600 17px system-ui,sans-serif;margin:10px 0}
+code{word-break:break-all;font-size:12px;color:var(--mu)}.ok{color:#2e7d32;font-weight:600}</style></head>
+<body><div id="z"><p>📓 Ouverture du carnet…</p></div>
 <script>
-/* Page relais : un changement d'adresse fait par la page (sans toucher l'écran) n'est pas renvoyé vers l'app NotebookLM par Android,
-   le carnet s'ouvre donc dans Chrome avec le compte indiqué par authuser. L'adresse arrive après le # (jamais envoyée au serveur). */
+/* Page relais. L'adresse du carnet arrive après le # (jamais envoyée au serveur).
+   Android ouvre l'app NotebookLM pour tout lien NotebookLM, sauf une adresse collée à la main dans la barre de Chrome :
+   sur Android on propose donc de copier l'adresse puis de la coller. Ailleurs, on ouvre directement. */
 (function(){var u='';try{u=decodeURIComponent(location.hash.slice(1))}catch(e){}
 var ok=false;try{var x=new URL(u);ok=x.protocol=='https:'&&(/^notebook(lm)?\.google\.com$/.test(x.hostname)&&/^\/notebook\/[\w-]+/.test(x.pathname)||/(^|\.)goo\.gl$|^g\.co$|^share\.google$/.test(x.hostname))}catch(e){}
-var m=document.getElementById('m');
-if(!ok){m.textContent='Adresse de carnet invalide.';return}
-m.innerHTML='Si rien ne se passe, copie cette adresse dans la barre de Chrome :<br><code></code>';m.querySelector('code').textContent=u;
-setTimeout(function(){location.replace(u)},400)})();
+var z=document.getElementById('z');
+if(!ok){z.innerHTML='<p>Adresse de carnet invalide.</p>';return}
+if(!/Android/i.test(navigator.userAgent)){setTimeout(function(){location.replace(u)},300);return}
+var acc='';try{acc=new URL(u).searchParams.get('authuser')||''}catch(e){}
+z.innerHTML='<p>📓 Pour ouvrir le carnet dans Chrome (et pas dans l’app) :</p><button id="c">📋 Copier l’adresse du carnet</button><p id="s" class="ok" hidden>Adresse copiée ✓</p>'+
+ '<ol><li>Touche la <b>barre d’adresse</b> tout en haut de Chrome.</li><li>Appuie longuement dedans → <b>Coller</b> (ou touche la suggestion « Lien copié »).</li><li>Valide : le carnet s’ouvre dans Chrome.</li></ol>'+
+ (acc?'<p class="m">Compte du carnet : <b></b> (il doit être connecté dans Chrome).</p>':'')+'<p class="m"><code></code></p>';
+if(acc)z.querySelector('.m b').textContent=acc;z.querySelector('code').textContent=u;
+document.getElementById('c').onclick=function(){var done=function(){document.getElementById('s').hidden=false};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fb);else fb();
+ function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}};
+})();
 </script></body></html>
