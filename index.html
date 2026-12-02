@@ -2058,13 +2058,25 @@ function vAsk(b){const p=vPaid();if(!p)return true;const ch=ttsBlocks(b),v=vVoic
  if(!confirm('Écouter avec la voix « '+vName()+' » ?\n\nPremière écoute : '+vCost(p,n)+'.\nEnsuite, les réécoutes sont gratuites sur cet appareil.'))return false;vAsked.add(key);return true}
 let ttsAud=null,ttsUrl='';
 function ttsUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!ttsAud)ttsAud=new Audio();if(vPaid()&&ttsAud.paused){ttsAud.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const q=ttsAud.play();if(q&&q.catch)q.catch(()=>{})}}catch(e){}}
-function ttsCancel(){try{if(ttsDevOK()&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}try{if(ttsAud)ttsAud.pause()}catch(e){}}
-async function ttsAudioNext(k,txt){const p=vPaid(),v=vVoice(p),i=tts.i;let b;tts.wait=1;ttsUi();
- try{b=await vAudio(p,v,txt)}catch(e){if(k!=tts.tok)return;tts.wait=0;tts.on=0;ttsPosSave();ttsUi();noteShow('<b>🔊 La voix « '+esc(vName())+' » ne répond pas</b><p>'+esc(e.message)+(e.detail?' ('+esc(e.detail)+')':'')+'.</p><p>Touche la roue dentée ⚙ à côté du lecteur pour vérifier ta clé ou choisir une autre voix (les voix gratuites marchent toujours).</p>');return}
- tts.wait=0;if(k!=tts.tok||!tts.on)return;const a=ttsAud||(ttsAud=new Audio());if(ttsUrl)URL.revokeObjectURL(ttsUrl);ttsUrl=URL.createObjectURL(b);a.src=ttsUrl;a.playbackRate=ttsRate();try{a.preservesPitch=true}catch(e){}
- a.ontimeupdate=()=>{if(k==tts.tok&&a.duration){tts.ci=Math.round(txt.length*a.currentTime/a.duration);ttsUi()}};a.onended=()=>{if(k!=tts.tok||!tts.on)return;tts.i++;ttsNext()};a.onerror=()=>{if(k!=tts.tok||!tts.on)return;tts.i++;ttsNext()};
- kaOn();try{await a.play()}catch(e){if(k!=tts.tok)return;tts.on=0;kaOff();ttsPosSave();ttsUi();msState();toast('Touche ▶ pour lancer la lecture');return}
- msMeta();msState();ttsUi();for(const j of[i+1,i+2,i+3])if(tts.ch[j])vAudio(p,v,tts.ch[j].t).catch(()=>{})}
+function ttsCancel(){try{if(ttsDevOK()&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}try{if(ttsAud)ttsAud.pause()}catch(e){}for(const x of ttsAB)try{if(x)x.pause()}catch(e){}ttsPre=null}
+/* Deux lecteurs qui se relaient : le morceau suivant est préparé dans l'autre lecteur et démarre juste avant la fin du morceau en cours.
+   Pas de blanc entre deux morceaux, donc le téléphone garde la lecture active (arrière-plan, commandes de la notification). */
+let ttsAB=[null,null],ttsPre=null;
+const ttsEl=n=>{if(!ttsAB[n]){const a=new Audio();a.setAttribute('playsinline','');ttsAB[n]=a}return ttsAB[n]};
+const ttsReg=a=>{if(ttsAB.includes(a))return;if(!ttsAB[0])ttsAB[0]=a;else ttsAB[1]=a};
+async function ttsPrep(k,j,p,v){if(!tts.ch[j])return;let bl;try{bl=await vAudio(p,v,tts.ch[j].t)}catch(e){return}if(k!=tts.tok||!tts.on)return;ttsReg(ttsAud);const o=ttsEl(ttsAud===ttsAB[0]?1:0);if(ttsPre&&ttsPre.url)URL.revokeObjectURL(ttsPre.url);const url=URL.createObjectURL(bl);o.src=url;o.preload='auto';try{o.load()}catch(e){}ttsPre={i:j,a:o,url,id:tts.id}}
+async function ttsAudioNext(k,txt){const p=vPaid(),v=vVoice(p),i=tts.i;let a;
+ if(ttsPre&&ttsPre.i==i&&ttsPre.id==tts.id){a=ttsPre.a;if(ttsUrl&&ttsUrl!=ttsPre.url)URL.revokeObjectURL(ttsUrl);ttsUrl=ttsPre.url;ttsPre=null}
+ else{let b;tts.wait=1;ttsUi();ttsPre=null;
+  try{b=await vAudio(p,v,txt)}catch(e){if(k!=tts.tok)return;tts.wait=0;tts.on=0;ttsPosSave();ttsUi();noteShow('<b>🔊 La voix « '+esc(vName())+' » ne répond pas</b><p>'+esc(e.message)+(e.detail?' ('+esc(e.detail)+')':'')+'.</p><p>Touche la roue dentée ⚙ à côté du lecteur pour vérifier ta clé ou choisir une autre voix (les voix gratuites marchent toujours).</p>');return}
+  tts.wait=0;if(k!=tts.tok||!tts.on)return;a=ttsAud||ttsEl(0);ttsReg(a);if(ttsUrl)URL.revokeObjectURL(ttsUrl);ttsUrl=URL.createObjectURL(b);a.src=ttsUrl}
+ for(const x of ttsAB)if(x&&x!==a&&!x.paused&&!(x.duration-x.currentTime<0.6))try{x.pause()}catch(e){}
+ ttsAud=a;a.playbackRate=ttsRate();try{a.preservesPitch=true}catch(e){}let gone=0;
+ const go=()=>{if(gone||k!=tts.tok||!tts.on)return;gone=1;tts.i++;ttsNext()};
+ a.ontimeupdate=()=>{if(k!=tts.tok||!a.duration)return;tts.ci=Math.round(txt.length*a.currentTime/a.duration);ttsUi();if(ttsPre&&ttsPre.i==i+1&&a.duration-a.currentTime<0.25*Math.max(1,a.playbackRate))go()};
+ a.onended=go;a.onerror=go;
+ try{await a.play()}catch(e){if(k!=tts.tok)return;tts.on=0;ttsPosSave();ttsUi();msState();toast('Touche ▶ pour lancer la lecture');return}
+ msMeta();msState();ttsUi();ttsPrep(k,i+1,p,v);for(const j of[i+2,i+3])if(tts.ch[j])vAudio(p,v,tts.ch[j].t).catch(()=>{})}
 /* Essayer une voix */
 const VSAMPLE='Bonjour ! Voici comment je lirai tes synthèses. Tu peux choisir la voix qui te plaît le plus.';
 async function vTry(p,v){ttsCancel();if(p=='dev'){if(!ttsDevOK())return toast('Pas de voix sur cet appareil');const V=speechSynthesis.getVoices().find(x=>x.name==v),u=new SpeechSynthesisUtterance(VSAMPLE);if(V){u.voice=V;u.lang=V.lang}else u.lang='fr-FR';u.rate=ttsRate();speechSynthesis.speak(u);return}
@@ -2149,7 +2161,7 @@ function ttsUi(){const e=tts.id&&document.querySelector('.ttsbx[data-id="'+CSS.e
 function ttsMark(){const z=document.querySelector('.synt'),bx=document.getElementById('ttsbox');if(!z||!bx)return;const me=bx.dataset.id==tts.id&&ttsAct(),B=z.querySelectorAll(':scope > p, :scope li'),c=tts.ch[tts.i],cur=me&&c?c.k:-2;
  z.classList.toggle('rd',!!me);let el=null;B.forEach((e,i)=>{const on=me&&i==cur,dn=me&&i<cur;e.classList.toggle('ton',on);e.classList.toggle('tdn',dn);if(on)el=e});
  if(el&&tts.on&&z.dataset.k!=cur){z.dataset.k=cur;const r=el.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:'smooth'})}if(!me)delete z.dataset.k}
-function ttsNext(){const k=++tts.tok;tts.ci=0;if(!tts.on){ttsPosSave();return ttsUi()}if(tts.i>=tts.ch.length){tts.on=0;tts.end=1;tts.i=0;kaOff();ttsPosSave();msState('none');return ttsUi()}ttsPosSave();
+function ttsNext(){const k=++tts.tok;tts.ci=0;if(!tts.on){ttsPosSave();return ttsUi()}if(tts.i>=tts.ch.length){tts.on=0;tts.end=1;tts.i=0;ttsPosSave();msState('none');return ttsUi()}ttsPosSave();
  if(vPaid())return ttsAudioNext(k,tts.ch[tts.i].t);if(!ttsDevOK()){tts.on=0;ttsPosSave();return ttsUi()}
  const txt=tts.ch[tts.i].t,u=new SpeechSynthesisUtterance(txt),v=ttsVoice();u.lang=v?v.lang:'fr-FR';if(v)u.voice=v;u.rate=ttsRate();
  u.onboundary=ev=>{if(k==tts.tok&&ev&&ev.charIndex>=0){tts.ci=Math.min(ev.charIndex,txt.length);ttsUi()}};
@@ -2166,9 +2178,9 @@ function ttsMute(er){if(ttsMuteSaid)return toast('Pas de son : touche ▶ pour r
 function ttsJump(t){const z=t.closest&&t.closest('.synt'),bx=document.getElementById('ttsbox');if(!z||!bx||!ttsOK())return 0;if(getSelection&&String(getSelection()).length>1)return 0;
  const B=[...z.querySelectorAll(':scope > p, :scope li')],blk=t.closest('.synt > p, .synt li'),k=B.indexOf(blk);if(k<0)return 0;const b=IT(bx.dataset.id);if(!b||!b.syn)return 0;
  ttsLoad(b);const i=tts.ch.findIndex(c=>c.k==k);if(i<0)return 0;if(!tts.on&&!vAsk(b))return 1;ttsUnlock();ttsCancel();tts.tok++;tts.end=0;tts.i=i;tts.ci=0;tts.on=1;ttsNext();return 1}
-function ttsPlay(b){if(!ttsOK())return toast('Lecture à voix haute impossible sur ce navigateur');if(!b.syn)return;ttsLoad(b);if(tts.end){tts.end=0;tts.i=0}if(!vAsk(b))return;ttsUnlock();kaOn();msMeta();if(isIOS()&&!vPaid())iosWake();ttsCancel();tts.on=1;ttsNext();ttsFreeSay()}
-function ttsPause(){if(!tts.on)return;tts.on=0;tts.tok++;tts.ci=0;ttsCancel();kaOff();ttsPosSave();ttsUi();msState()}
-function ttsStop(){tts.on=0;tts.tok++;tts.ci=0;tts.i=0;tts.end=0;ttsCancel();kaOff();ttsPosSave();ttsUi();msState('none')}
+function ttsPlay(b){if(!ttsOK())return toast('Lecture à voix haute impossible sur ce navigateur');if(!b.syn)return;ttsLoad(b);if(tts.end){tts.end=0;tts.i=0}if(!vAsk(b))return;ttsUnlock();msMeta();if(isIOS()&&!vPaid())iosWake();ttsCancel();tts.on=1;ttsNext();ttsFreeSay()}
+function ttsPause(){if(!tts.on)return;tts.on=0;tts.tok++;tts.ci=0;ttsCancel();ttsPosSave();ttsUi();msState()}
+function ttsStop(){tts.on=0;tts.tok++;tts.ci=0;tts.i=0;tts.end=0;ttsCancel();ttsPosSave();ttsUi();msState('none')}
 /* Notification et écran verrouillé : couverture du livre, ⏪ 10 s, ⏯, ⏹ (voix naturelles seulement) */
 const msOK=()=>'mediaSession' in navigator;
 /* Image de la notification : le téléphone n'affiche que de vraies adresses d'images (pas d'image fabriquée dans l'appli) :
@@ -2177,13 +2189,8 @@ function msCover(it){let src=it&&picOf(it)||'';src=String(src).replace(/^http:\/
 async function msMeta(){if(!msOK()||!tts.id)return;const it=TTI(tts.id),b=it&&IT(String(tts.id).replace(/~r$/,''))||it;if(!b)return;const src=msCover(b),png=/\.png($|\?)/.test(src);
  try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(b),artist:[b.kind=='b'?auOf(b):'',/~r$/.test(String(tts.id))?'résumé':'synthèse'].filter(Boolean).join(' · '),album:'Mes séries',artwork:[96,128,256,512].map(n=>({src,sizes:n+'x'+n,...(png?{type:'image/png'}:{})}))})}catch(e){}}
 function msState(x){if(!msOK())return;try{navigator.mediaSession.playbackState=x||(tts.on?'playing':'paused')}catch(e){}}
-/* Fond silencieux continu pendant l'écoute (voix naturelles) : entre deux morceaux, le téléphone garde la lecture « active »,
-   donc il continue en arrière-plan et garde les commandes dans la notification */
-let ttsKA=null;function kaWav(){const sr=4000,n=sr*60,buf=new ArrayBuffer(44+n),d=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);new Uint8Array(buf,44).fill(128);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-function kaOn(){if(!vPaid())return;try{if(!ttsKA){ttsKA=new Audio(kaWav());ttsKA.loop=true;ttsKA.setAttribute('playsinline','')}if(ttsKA.paused){const q=ttsKA.play();if(q&&q.catch)q.catch(()=>{})}}catch(e){}}
-function kaOff(){try{if(ttsKA&&!ttsKA.paused)ttsKA.pause()}catch(e){}}
 function msBack(){const a=ttsAud;if(!vPaid()||!a)return;if(a.currentTime>=10||tts.i==0){a.currentTime=Math.max(0,a.currentTime-10);return}tts.i=Math.max(0,tts.i-1);tts.ci=0;if(tts.on){ttsCancel();tts.on=1;ttsNext()}else ttsPosSave()}
-function msInit(){if(!msOK())return;const H={play:()=>{const b=tts.id&&TTI(tts.id);if(b&&!tts.on){ttsUnlock();kaOn();if(tts.end){tts.end=0;tts.i=0}ttsCancel();tts.on=1;ttsNext()}},pause:()=>ttsPause(),stop:()=>{ttsStop();try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}},seekbackward:()=>msBack(),seekforward:null,previoustrack:()=>msBack(),nexttrack:null,seekto:null};
+function msInit(){if(!msOK())return;const H={play:()=>{const b=tts.id&&TTI(tts.id);if(b&&!tts.on){ttsUnlock();if(tts.end){tts.end=0;tts.i=0}ttsCancel();tts.on=1;ttsNext()}},pause:()=>ttsPause(),stop:()=>{ttsStop();try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch(e){}},seekbackward:()=>msBack(),seekforward:null,previoustrack:()=>msBack(),nexttrack:null,seekto:null};
  for(const[k,f]of Object.entries(H))try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}}
 msInit();
 /* Voix gratuite du téléphone : pas de lecture en arrière-plan (limite des navigateurs) ; on le dit une seule fois */
