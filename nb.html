@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Ouverture du carnet</title>
+<style>body{font-family:system-ui,sans-serif;background:#fff;color:#222;margin:0;padding:32px 16px;text-align:center}@media(prefers-color-scheme:dark){body{background:#121212;color:#eee}}
+p{max-width:420px;margin:12px auto;line-height:1.4}.m{color:#888;font-size:14px}code{word-break:break-all;font-size:12px}</style></head>
+<body><p>📓 Ouverture du carnet dans le navigateur…</p><p class="m" id="m"></p>
+<script>
+/* Page relais : un changement d'adresse fait par la page (sans toucher l'écran) n'est pas renvoyé vers l'app NotebookLM par Android,
+   le carnet s'ouvre donc dans Chrome avec le compte indiqué par authuser. L'adresse arrive après le # (jamais envoyée au serveur). */
+(function(){var u='';try{u=decodeURIComponent(location.hash.slice(1))}catch(e){}
+var ok=false;try{var x=new URL(u);ok=x.protocol=='https:'&&(/^notebook(lm)?\.google\.com$/.test(x.hostname)&&/^\/notebook\/[\w-]+/.test(x.pathname)||/(^|\.)goo\.gl$|^g\.co$|^share\.google$/.test(x.hostname))}catch(e){}
+var m=document.getElementById('m');
+if(!ok){m.textContent='Adresse de carnet invalide.';return}
+m.innerHTML='Si rien ne se passe, copie cette adresse dans la barre de Chrome :<br><code></code>';m.querySelector('code').textContent=u;
+setTimeout(function(){location.replace(u)},400)})();
+</script></body></html>
