@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="theme-color" content="#ff8800"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net https://api.deezer.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.tvmaze.com https://api.themoviedb.org https://www.googleapis.com https://api.mymemory.translated.net https://openlibrary.org https://api.github.com https://gist.githubusercontent.com https://api.dropboxapi.com https://content.dropboxapi.com https://api.upcitemdb.com https://world.openproductsfacts.org https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://texttospeech.googleapis.com https://api.elevenlabs.io https://api.openai.com https://musicbrainz.org https://api.song.link https://fr.wikiquote.org https://fr.wikipedia.org https://en.wikipedia.org; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net https://api.deezer.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.tvmaze.com https://api.themoviedb.org https://www.googleapis.com https://api.mymemory.translated.net https://openlibrary.org https://api.github.com https://gist.githubusercontent.com https://api.dropboxapi.com https://content.dropboxapi.com https://api.upcitemdb.com https://world.openproductsfacts.org https://cdn.jsdelivr.net https://generativelanguage.googleapis.com https://texttospeech.googleapis.com https://api.elevenlabs.io https://api.openai.com https://musicbrainz.org https://api.song.link https://fr.wikiquote.org https://fr.wikipedia.org https://en.wikipedia.org https://www.wikidata.org https://query.wikidata.org; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Mes séries</title>
 <style>
 :root{--bg:#e9ecef;--sf:#fff;--s2:#e0e0e0;--tx:#212121;--mu:#757575;--ac:#ff8800;--bl:#2196f3;--fv:#e91e63;--t2:#424242;--tf:#546e7a}
@@ -290,6 +290,7 @@ body.selm header #cl,body.selm header [data-act=sq]{display:none}
 .qtw{background:var(--sf);padding:10px 12px;border-bottom:1px solid var(--s2)}.qtwt{margin:0 0 4px;font-style:italic;font-size:15px}.qtw .act{margin-top:6px}.qtw .act button{padding:6px 10px;font-size:13px}
 .qtwp{display:block;width:100%;text-align:left;background:var(--sf);border-bottom:1px solid var(--s2);padding:10px 12px;border-radius:0}.qtln{font-size:13px;color:var(--mu)}.qtfb{display:block;margin:8px 0}
 @media(min-width:561px){#hd h1.cas[data-n="6"]{max-width:none;flex:0 1 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}#hd h1.cas[data-n="6"] .cat{padding:2px 5px 0}}@media(max-width:560px){#hd h1.cas[data-n="6"]{max-width:266px;gap:3px}#hd h1.cas[data-n="6"] .cat .cl{display:none}#hd h1.cas[data-n="6"] .cat svg{width:26px;height:26px}}
+.scbar{height:8px;border-radius:4px;background:var(--bd,#8884);margin:6px 0 8px;overflow:hidden}.scbar b{display:block;height:100%;background:var(--ac)}.scst{font-size:13px}.scv{flex-wrap:wrap;margin:8px 0}.scfr{display:block;margin:6px 0 4px}.scl{margin-top:6px}.scr{display:flex;align-items:center;gap:10px;border-bottom:1px solid #8883}.scm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;padding:10px 2px;text-align:left;color:var(--tx);border-radius:0;box-shadow:none}.scn{flex:none;width:32px;height:32px;border-radius:50%;background:#8883;display:grid;place-items:center;font-size:13px;color:var(--mu)}.scr.own .scn{background:var(--ac);color:var(--on)}.sct{flex:1;min-width:0}.sct b{display:block;font-weight:500;font-size:15px;line-height:1.25}.sct small{color:var(--mu);font-size:12.5px}.scr.miss .sct b{color:var(--mu)}.scok{flex:none;color:var(--ac);font-size:12.5px}.scad{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ac);background:none;color:var(--ac);font-size:20px;padding:0;display:grid;place-items:center;box-shadow:none}
 </style></head><body>
 <script>try{if(localStorage.getItem('yf_lk')=='1'){const d=document.createElement('div');d.id='lockS';d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#ff8800';document.body.appendChild(d)}}catch(e){}</script>
 <header id="hd">
@@ -764,6 +765,36 @@ const LGS=['fr','en','es','it','de','pt','nl','pl'],LORD=['de','en','es','fr','i
 const DEVL=(()=>{const l=(navigator.language||'fr').slice(0,2).toLowerCase();return LGS.includes(l)?l:'fr'})();
 const LANG=()=>S.lang||DEVL,LOCL=()=>LOC[LANG()];
 const DICT=`Mes séries|My shows|Mis series|Le mie serie|Meine Serien|Minhas séries|Mijn series|Moje seriale
+{a} lus|{a} read|{a} leídos|{a} letti|{a} gelesen|{a} lidos|{a} gelezen|{a} przeczytane
+{a} lu|{a} read|{a} leído|{a} letto|{a} gelesen|{a} lido|{a} gelezen|{a} przeczytane
+{a} albums sur {b} dans ta liste|{a} albums out of {b} in your list|{a} álbumes de {b} en tu lista|{a} album su {b} nella tua lista|{a} Alben von {b} in deiner Liste|{a} álbuns de {b} na tua lista|{a} albums van {b} in je lijst|{a} albumów z {b} na twojej liście
+{a} album sur {b} dans ta liste|{a} album out of {b} in your list|{a} álbum de {b} en tu lista|{a} album su {b} nella tua lista|{a} Album von {b} in deiner Liste|{a} álbum de {b} na tua lista|{a} album van {b} in je lijst|{a} album z {b} na twojej liście
+{a} tomes sur {b} dans ta liste|{a} volumes out of {b} in your list|{a} tomos de {b} en tu lista|{a} volumi su {b} nella tua lista|{a} Bände von {b} in deiner Liste|{a} volumes de {b} na tua lista|{a} delen van {b} in je lijst|{a} tomów z {b} na twojej liście
+{a} tome sur {b} dans ta liste|{a} volume out of {b} in your list|{a} tomo de {b} en tu lista|{a} volume su {b} nella tua lista|{a} Band von {b} in deiner Liste|{a} volume de {b} na tua lista|{a} deel van {b} in je lijst|{a} tom z {b} na twojej liście
+{a} manquants|{a} missing|{a} faltan|{a} mancanti|{a} fehlen|{a} em falta|{a} ontbreken|brakuje {a}
+{a} manquant|{a} missing|falta {a}|{a} mancante|{a} fehlt|{a} em falta|{a} ontbreekt|brakuje {a}
+☰ Liste|☰ List|☰ Lista|☰ Elenco|☰ Liste|☰ Lista|☰ Lijst|☰ Lista
+▦ Couvertures|▦ Covers|▦ Portadas|▦ Copertine|▦ Cover|▦ Capas|▦ Covers|▦ Okładki
+Tout · {a}|All · {a}|Todo · {a}|Tutto · {a}|Alle · {a}|Tudo · {a}|Alles · {a}|Wszystko · {a}
+Manquants · {a}|Missing · {a}|Faltan · {a}|Mancanti · {a}|Fehlend · {a}|Em falta · {a}|Ontbrekend · {a}|Brakujące · {a}
+🔎 Recherche de la série complète…|🔎 Looking up the full series…|🔎 Buscando la serie completa…|🔎 Ricerca della serie completa…|🔎 Suche nach der ganzen Reihe…|🔎 A procurar a série completa…|🔎 Volledige reeks zoeken…|🔎 Szukam całej serii…
+Liste complète indisponible (pas de connexion).|Full list unavailable (no connection).|Lista completa no disponible (sin conexión).|Elenco completo non disponibile (nessuna connessione).|Vollständige Liste nicht verfügbar (keine Verbindung).|Lista completa indisponível (sem ligação).|Volledige lijst niet beschikbaar (geen verbinding).|Pełna lista niedostępna (brak połączenia).
+🔄 Réessayer|🔄 Try again|🔄 Reintentar|🔄 Riprova|🔄 Erneut versuchen|🔄 Tentar de novo|🔄 Opnieuw proberen|🔄 Spróbuj ponownie
+Liste complète de la série introuvable sur Wikipédia.|Full series list not found on Wikipedia.|Lista completa de la serie no encontrada en Wikipedia.|Elenco completo della serie non trovato su Wikipedia.|Vollständige Liste der Reihe nicht in Wikipedia gefunden.|Lista completa da série não encontrada na Wikipédia.|Volledige lijst van de reeks niet gevonden op Wikipedia.|Nie znaleziono pełnej listy serii w Wikipedii.
+🔄 Chercher à nouveau|🔄 Search again|🔄 Buscar de nuevo|🔄 Cerca di nuovo|🔄 Erneut suchen|🔄 Procurar de novo|🔄 Opnieuw zoeken|🔄 Szukaj ponownie
+🇫🇷 Mettre en français les titres et couvertures de mes albums : {a}|🇫🇷 Use French titles and covers for my albums: {a}|🇫🇷 Poner en francés títulos y portadas de mis álbumes: {a}|🇫🇷 Titoli e copertine in francese per i miei album: {a}|🇫🇷 Französische Titel und Cover für meine Alben: {a}|🇫🇷 Títulos e capas em francês para os meus álbuns: {a}|🇫🇷 Franse titels en covers voor mijn albums: {a}|🇫🇷 Francuskie tytuły i okładki moich albumów: {a}
+🇫🇷 Mettre en français les titres et couvertures de mes tomes : {a}|🇫🇷 Use French titles and covers for my volumes: {a}|🇫🇷 Poner en francés títulos y portadas de mis tomos: {a}|🇫🇷 Titoli e copertine in francese per i miei volumi: {a}|🇫🇷 Französische Titel und Cover für meine Bände: {a}|🇫🇷 Títulos e capas em francês para os meus volumes: {a}|🇫🇷 Franse titels en covers voor mijn delen: {a}|🇫🇷 Francuskie tytuły i okładki moich tomów: {a}
+✓ dans ta liste|✓ in your list|✓ en tu lista|✓ nella tua lista|✓ in deiner Liste|✓ na tua lista|✓ in je lijst|✓ na twojej liście
+✓ lu|✓ read|✓ leído|✓ letto|✓ gelesen|✓ lido|✓ gelezen|✓ przeczytane
+à paraître|coming soon|próximamente|in uscita|erscheint bald|a publicar|binnenkort|wkrótce
+Liste des albums : Wikidata (Wikipédia).|Album list: Wikidata (Wikipedia).|Lista de álbumes: Wikidata (Wikipedia).|Elenco degli album: Wikidata (Wikipedia).|Albenliste: Wikidata (Wikipedia).|Lista de álbuns: Wikidata (Wikipédia).|Albumlijst: Wikidata (Wikipedia).|Lista albumów: Wikidata (Wikipedia).
+Liste des tomes : Wikidata (Wikipédia).|Volume list: Wikidata (Wikipedia).|Lista de tomos: Wikidata (Wikipedia).|Elenco dei volumi: Wikidata (Wikipedia).|Bandliste: Wikidata (Wikipedia).|Lista de volumes: Wikidata (Wikipédia).|Lijst van delen: Wikidata (Wikipedia).|Lista tomów: Wikidata (Wikipedia).
+🔄 Mettre à jour|🔄 Update|🔄 Actualizar|🔄 Aggiorna|🔄 Aktualisieren|🔄 Atualizar|🔄 Bijwerken|🔄 Aktualizuj
+Autres albums de ta liste dans cette série|Other albums from your list in this series|Otros álbumes de tu lista en esta serie|Altri album della tua lista in questa serie|Weitere Alben deiner Liste in dieser Reihe|Outros álbuns da tua lista nesta série|Andere albums uit je lijst in deze reeks|Inne albumy z twojej listy w tej serii
+Autres tomes de ta liste dans cette série|Other volumes from your list in this series|Otros tomos de tu lista en esta serie|Altri volumi della tua lista in questa serie|Weitere Bände deiner Liste in dieser Reihe|Outros volumes da tua lista nesta série|Andere delen uit je lijst in deze reeks|Inne tomy z twojej listy w tej serii
+Tu as tous les albums de la série 🎉|You have every album in the series 🎉|Tienes todos los álbumes de la serie 🎉|Hai tutti gli album della serie 🎉|Du hast alle Alben der Reihe 🎉|Tens todos os álbuns da série 🎉|Je hebt alle albums van de reeks 🎉|Masz wszystkie albumy z serii 🎉
+Tu as tous les tomes de la série 🎉|You have every volume in the series 🎉|Tienes todos los tomos de la serie 🎉|Hai tutti i volumi della serie 🎉|Du hast alle Bände der Reihe 🎉|Tens todos os volumes da série 🎉|Je hebt alle delen van de reeks 🎉|Masz wszystkie tomy z serii 🎉
+Série complète introuvable|Full series not found|Serie completa no encontrada|Serie completa non trovata|Vollständige Reihe nicht gefunden|Série completa não encontrada|Volledige reeks niet gevonden|Nie znaleziono całej serii
 Citations|Quotes|Citas|Citazioni|Zitate|Citações|Citaten|Cytaty
 Mes citations|My quotes|Mis citas|Le mie citazioni|Meine Zitate|As minhas citações|Mijn citaten|Moje cytaty
 Ajouter une citation|Add a quote|Añadir una cita|Aggiungi una citazione|Zitat hinzufügen|Adicionar uma citação|Citaat toevoegen|Dodaj cytat
@@ -1605,17 +1636,79 @@ function selRemove(){const V=view.ser,K=[...view.ssel];if(!K.length)return;const
   else if(V.kind=='m'){S.sagHide=S.sagHide||{};const L=S.sagHide[V.cid]=S.sagHide[V.cid]||[];const id=t=='i'?(MV()[v]||{}).tmdb:+v;if(id&&!L.includes(id))L.push(id)}
   else{if(t=='i'){const b=BK()[v];if(b){b.ser={s:'',n:0};b.mod=Date.now()}}else if(okId(v)){S.serFix=S.serFix||{};S.serFix[v]=-1}}}
  view.ssel=null;if(S.gh)S.gh.dirty=1;save();schedSync();render();toast('Retiré '+w)}
+/* ===== Série complète : liste de tous les albums (Wikidata, titres en français), ceux de ma liste cochés, ＋ pour ajouter les autres ===== */
+const WDA='https://www.wikidata.org/w/api.php',WDQ='https://query.wikidata.org/sparql',scSt={};
+const scK=V=>(V.bd?'c:':'b:')+norm(V.s),scGet=V=>(S.serCat||{})[scK(V)]||null,scW=V=>V.bd?['album','albums']:['tome','tomes'];
+async function wdSp(q){const r=await fetch(WDQ+'?format=json&query='+encodeURIComponent(q));if(!r.ok)throw Error('WD '+r.status);return((await r.json()).results||{}).bindings||[]}
+const wdId=u=>{const m=/\/(Q\d{1,12})$/.exec(String(u||''));return m?m[1]:''};
+async function scFind(s){const r=await fetch(WDA+'?action=wbsearchentities&format=json&origin=*&language=fr&uselang=fr&type=item&limit=12&search='+encodeURIComponent(s));if(!r.ok)throw Error('WD '+r.status);
+ const Q=((await r.json()).search||[]).map(x=>x.id).filter(x=>/^Q\d{1,12}$/.test(x));if(!Q.length)return'';
+ const B=await wdSp(`SELECT ?s (COUNT(DISTINCT ?a) AS ?c) WHERE{VALUES ?s{${Q.map(q=>'wd:'+q).join(' ')}}{?a wdt:P179 ?s}UNION{?a wdt:P361 ?s}}GROUP BY ?s`);
+ const C={};for(const b of B){const q=wdId(b.s&&b.s.value);if(q)C[q]=+(b.c&&b.c.value)||0}let best='',bc=1;for(const q of Q)if((C[q]||0)>bc){best=q;bc=C[q]}return best}
+async function scAlbums(q){const B=await wdSp(`SELECT ?a ?fr ?en ?n ?d ?isbn WHERE{{?a p:P179 ?st.?st ps:P179 wd:${q}.}UNION{?a p:P361 ?st.?st ps:P361 wd:${q}.}OPTIONAL{?st pq:P1545 ?n}OPTIONAL{?a wdt:P577 ?d}OPTIONAL{?a wdt:P212 ?isbn}OPTIONAL{?a rdfs:label ?fr FILTER(lang(?fr)='fr')}OPTIONAL{?a rdfs:label ?en FILTER(lang(?en)='en')}FILTER NOT EXISTS{?a wdt:P31 ?ty.VALUES ?ty{wd:Q11424 wd:Q202866 wd:Q7889 wd:Q5398426 wd:Q24856 wd:Q1261214 wd:Q506240 wd:Q21191270}}}LIMIT 1500`);
+ const M={};for(const b of B){const id=wdId(b.a&&b.a.value);if(!id)continue;const v=k=>String((b[k]||{}).value||'').trim(),e=M[id]=M[id]||{q:id,n:0,t:'',en:'',y:0,isbn:'',fr:0};
+  const n=parseInt(v('n'),10);if(n>0&&n<1000&&/^\d+$/.test(v('n'))&&(!e.n||n<e.n))e.n=n;const y=+v('d').slice(0,4)||0;if(y>1800&&(!e.y||y<e.y))e.y=y;
+  if(v('fr')&&!e.t){e.t=v('fr').slice(0,200);e.fr=1}if(v('en')&&!e.en)e.en=v('en').slice(0,200);if(!e.isbn&&v('isbn'))e.isbn=v('isbn').replace(/[^0-9X]/gi,'').slice(0,13)}
+ let L=Object.values(M).map(e=>({...e,t:e.t||e.en})).filter(e=>e.t&&!/^Q\d+$/.test(e.t));
+ const byN={};for(const e of L)if(e.n){const o=byN[e.n];if(!o||(e.fr&&!o.fr)||(e.fr==o.fr&&(e.y||9999)<(o.y||9999)))byN[e.n]=e}
+ const N=Object.values(byN).sort((a,b)=>a.n-b.n),U=L.filter(e=>!e.n).sort((a,b)=>(a.y||9999)-(b.y||9999)||a.t.localeCompare(b.t,'fr'));
+ return N.length>=2?[...N,...U.slice(0,60)]:U.length>=2?U.slice(0,300):[]}
+async function scLoad(V,force){const k=scK(V);if(scSt[k]=='busy')return;if(!force&&scSt[k])return;if(!netOk(1)){scSt[k]='err';return}scSt[k]='busy';
+ try{const c=scGet(V);let q=c&&c.q;if(!q||force&&!c.L.length)q=await scFind(V.s);const L=q?await scAlbums(q):[];S.serCat=S.serCat||{};
+  const ks=Object.keys(S.serCat);if(ks.length>60)delete S.serCat[ks.sort((a,b)=>(S.serCat[a].at||0)-(S.serCat[b].at||0))[0]];
+  S.serCat[k]={q:q||'',at:Date.now(),L:L.slice(0,400)};scSt[k]=L.length?'ok':'none';save();if(force)toast(L.length?'✓ '+L.length+' '+scW(V)[1]+' trouvés':'Série complète introuvable')}
+ catch(e){scSt[k]='err';if(force)toast('Connexion impossible')}
+ if(view.ser&&scK(view.ser)==k){const y=scrollY;render();scrollTo(0,y)}}
+/* Retrouver mes albums dans la liste complète : numéro, ISBN, ou titre (français ou anglais, sans le nom de la série) */
+function scMatch(V,L,own){const sk=norm(V.s),nt=s=>{let x=norm(s);if(sk&&x.startsWith(sk+' '))x=x.slice(sk.length+1);return x.replace(/\b(tome|t|album|vol|volume|n|no)\s*\d+\b/g,' ').replace(/^(\d+\s)+/,'').replace(/\s+/g,' ').trim()};
+ const used=new Set(),R=L.map(()=>null),put=(i,x)=>{R[i]=x;used.add(x.b.id)};
+ L.forEach((e,i)=>{if(!e.n)return;const x=own.find(x=>!used.has(x.b.id)&&x.n==e.n);if(x)put(i,x)});
+ L.forEach((e,i)=>{if(R[i]||!e.isbn)return;const x=own.find(x=>!used.has(x.b.id)&&String(x.b.isbn||'').replace(/[^0-9X]/gi,'')==e.isbn);if(x)put(i,x)});
+ L.forEach((e,i)=>{if(R[i])return;const T=[nt(e.t),nt(e.en)].filter(s=>s.length>=3);const x=own.find(x=>!used.has(x.b.id)&&(!x.n||!e.n)&&[x.b.name,x.b.ot].some(t=>t&&T.includes(nt(t))));if(x)put(i,x)});
+ return{R,rest:own.filter(x=>!used.has(x.b.id))}}
+const scFrN=(L,R)=>L.reduce((n,e,i)=>n+(R[i]&&e.fr&&norm(R[i].b.name)!=norm(e.t)?1:0),0);
+function scHead(V,own,read){const c=scGet(V),k=scK(V),w=scW(V);if(!c||!c.L.length)return'';const{R}=scMatch(V,c.L,own),tot=c.L.length,have=R.filter(Boolean).length,miss=tot-have,pc=Math.round(have*100/tot);
+ return`<p class="mu"><span>${have} ${have>1?w[1]:w[0]} sur ${tot} dans ta liste</span> · <span>${read} lu${read>1?'s':''}</span> · <span>${miss} manquant${miss>1?'s':''}</span></p><div class="scbar"><b style="width:${Math.max(pc,have?3:0)}%"></b></div>`}
+function scTools(V,own){const c=scGet(V),k=scK(V),st=scSt[k],list=S.serV!='grid'&&c&&c.L.length,w=scW(V);
+ const fr=c&&c.L.length&&LAP()=='fr'?scFrN(c.L,scMatch(V,c.L,own).R):0,M=c&&c.L.length?c.L.length-scMatch(V,c.L,own).R.filter(Boolean).length:0;
+ return`${st=='busy'?`<p class="mu scst">🔎 Recherche de la série complète…</p>`:''}${!c&&st=='err'?`<p class="mu scst">Liste complète indisponible (pas de connexion). <button class="lnk2" data-act="scre">🔄 Réessayer</button></p>`:''}${c&&!c.L.length&&st!='busy'?`<p class="mu scst">Liste complète de la série introuvable sur Wikipédia. <button class="lnk2" data-act="scre">🔄 Chercher à nouveau</button></p>`:''}
+${c&&c.L.length?`<div class="srt scv"><button class="${list?'on':''}" data-act="scv" data-v="list">☰ Liste</button><button class="${list?'':'on'}" data-act="scv" data-v="grid">▦ Couvertures</button>${list?`<button class="${view.scMiss?'':'on'}" data-act="scmiss" data-v="0">Tout · ${c.L.length}</button><button class="${view.scMiss?'on':''}" data-act="scmiss" data-v="1">Manquants · ${M}</button>`:''}</div>`:''}
+${fr?`<button class="lnk2 scfr" data-act="scfr">🇫🇷 Mettre en français les titres et couvertures de mes ${w[1]} : ${fr}</button>`:''}`}
+function scListHtml(V,own){const c=scGet(V),w=scW(V),{R,rest}=scMatch(V,c.L,own),day=new Date().getFullYear();
+ const row=(e,i)=>{const x=R[i];if(view.scMiss&&x)return'';const b=x&&x.b,soon=e.y>day;
+  return`<div class="scr ${b?'own':'miss'} ${b&&b.seen?'rd':''}">${b?`<button class="scm" data-act="serinfo" data-id="${esc(b.id)}" aria-label="Voir la fiche">`:'<div class="scm">'}<span class="scn">${e.n||'•'}</span><span class="sct"><b>${esc(e.t)}</b><small>${e.y?e.y+(soon?' · à paraître':''):''}</small></span>${b?`<span class="scok">${b.seen?'✓ lu':'✓ dans ta liste'}</span></button>`:'</div>'}${b?'':`<button class="scad" data-act="scadd" data-i="${i}" aria-label="Ajouter « ${esc(e.t)} »">＋</button>`}</div>`};
+ const oth=view.scMiss?'':rest.map(x=>`<div class="scr own ${x.b.seen?'rd':''}"><button class="scm" data-act="serinfo" data-id="${esc(x.b.id)}"><span class="scn">${x.n||'•'}</span><span class="sct"><b>${esc(nm(x.b))}</b><small>${esc(yr(x.b.date))}</small></span><span class="scok">${x.b.seen?'✓ lu':'✓ dans ta liste'}</span></button></div>`).join('');
+ const body=c.L.map(row).join('');
+ return`<div class="scl">${body||`<p class="mu">Tu as tous les ${w[1]} de la série 🎉</p>`}${oth?`<h4 class="shd">Autres ${w[1]} de ta liste dans cette série</h4>${oth}`:''}</div><p class="mu" style="font-size:11px;margin-top:10px">Liste des ${w[1]} : Wikidata (Wikipédia). <button class="lnk2" data-act="scre" style="font-size:11px">🔄 Mettre à jour</button></p>`}
+/* ＋ : chercher l'édition française (ISBN, puis titre) ; sinon fiche créée à la main avec le titre et l'année */
+async function scAdd(V,e){toast('Ajout de « '+e.t+' »…');let d=null;const nt=s=>norm(s).replace(norm(V.s),'').trim(),want=nt(e.t);
+ try{if(e.isbn){const L=await bkIsbn(e.isbn);d=L[0]||null}}catch(x){}
+ if(!d)try{const L=await gbQ('intitle:"'+e.t+'"'+(norm(e.t).includes(norm(V.s))?'':' '+V.s));d=L.find(x=>(!x.lang||x.lang=='fr')&&want.length>=3&&nt(x.t).includes(want))||null}catch(x){}
+ let b;if(d&&d.gid&&!BK()['b'+d.gid]){d={...d,t:e.t,y:e.y||d.y};BKRES[d.gid]=d;await addBook(d.gid,V.bd,1);b=BK()['b'+d.gid]}else if(d&&BK()['b'+d.gid])b=BK()['b'+d.gid];
+ if(!b){const gid='man'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),id='b'+gid;b=BK()[id]={ad:Date.now(),id,kind:'b',gid,src:'man',bd:V.bd?1:0,name:e.t,ppl:[],date:e.y?String(e.y):'',po:'',pages:0,pub:'',gn:[],isbn:e.isbn||'',asin:'',ov:'',fav:0,mod:Date.now(),upd:Date.now(),v:2};logEv(b,'Ajouté depuis la série « '+V.s+' »');
+  covOne(b).then(u=>{if(u&&!b.po){b.po=u;b.mod=Date.now();save();schedSync();if(view.ser){const y=scrollY;render();scrollTo(0,y)}}}).catch(()=>{})}
+ b.ser={s:V.s,n:e.n||0};b.name=e.t;b.lng='fr';if(e.y){b.date=String(e.y);S.fy=S.fy||{};if(b.gid)S.fy[b.gid]=e.y}b.mod=Date.now();save();schedSync();toast('✓ « '+e.t+' » ajouté à ta liste');if(view.ser){const y=scrollY;render();scrollTo(0,y)}}
+/* 🇫🇷 : titre, année et couverture de l'édition française pour mes albums trouvés dans la liste */
+async function scFr(V,own){const c=scGet(V);if(!c)return;const{R}=scMatch(V,c.L,own),T=[];c.L.forEach((e,i)=>{const x=R[i];if(x&&e.fr&&norm(x.b.name)!=norm(e.t))T.push([x.b,e])});if(!T.length)return;
+ const snap=T.map(([b])=>JSON.parse(JSON.stringify(b))),fy={...(S.fy||{})};S.fy=S.fy||{};
+ for(const[b,e]of T){if(!b.ot)b.ot=b.name;b.name=e.t;if(norm(b.ot)==norm(e.t))delete b.ot;b.lng='fr';b.trL=LAP();b.trBy='wd';if(e.y){b.date=String(e.y);if(b.gid)S.fy[b.gid]=e.y}b.ser={s:V.s,n:e.n||(b.ser&&b.ser.n)||0};if(e.isbn){b.isbnO=b.isbnO||b.isbn||'';b.isbn=e.isbn}b.mod=Date.now();logEv(b,'Titre français (Wikidata)')}
+ save();schedSync();{const y=scrollY;render();scrollTo(0,y)}
+ undoFn('🇫🇷 '+T.length+' titre'+(T.length>1?'s':'')+' en français',()=>{for(const o of snap){if(BK()[o.id]){o.mod=Date.now();BK()[o.id]=o}}S.fy=fy;save();schedSync();render()},30);
+ let n=0;for(const[b,e]of T){if(BK()[b.id]!==b||b.trBy!='wd')continue;let u='';try{if(e.isbn){const v='https://covers.openlibrary.org/b/isbn/'+e.isbn+'-M.jpg?default=false';if(await imgOK(v))u=v}}catch(x){}
+  if(!u)try{const L=await gbQ('intitle:"'+e.t+'"'+(norm(e.t).includes(norm(V.s))?'':' '+V.s));const g=L.find(x=>x.po&&(!x.lang||x.lang=='fr')&&norm(x.t).includes(norm(e.t).replace(norm(V.s),'').trim()));if(g)u=g.po}catch(x){}
+  if(u&&BK()[b.id]===b&&b.trBy=='wd'){b.poO=b.poO||b.po||'';b.po=u;b.mod=Date.now();n++}await sleep(250)}
+ if(n){save();schedSync();toast('🖼️ '+n+' couverture'+(n>1?'s':'')+' française'+(n>1?'s':'')+' trouvée'+(n>1?'s':''));if(view.ser){const y=scrollY;render();scrollTo(0,y)}}}
 function serHtml(){if(view.ser.kind=='m')return sagaHtml();if(view.ser.kind=='tv')return uniHtml();const V=view.ser,k=norm(V.s),own=Object.values(BK()).map(b=>({b,n:(serOf(b)||{}).n||0,o:serOf(b)})).filter(x=>x.o&&norm(x.o.s)==k);
- const F=null;
+ const F=null;{const c=scGet(V);if(!c||Date.now()-(c.at||0)>30*864e5)setTimeout(()=>scLoad(V),0)}
  const have=new Set(own.map(x=>x.n).filter(Boolean)),gids=new Set(own.map(x=>x.b.gid)),T=own.map(x=>({b:x.b,n:x.n})),seenN=new Set(have);
  for(const f0 of F||[]){const fx=(S.serFix||{})[f0.d.gid],f=fx!=null?{d:f0.d,n:fx}:f0;if(f.n<0||gids.has(f.d.gid)||(f.n&&seenN.has(f.n)))continue;if(f.n)seenN.add(f.n);T.push({d:f.d,n:f.n})}
  const tY=t=>{const g=t.b?t.b.gid:t.d.gid,f=(S.fy||{})[g];return f>0?f:+yr(t.b?t.b.date:t.d.y)||0},byD=(S.serSort||'date')=='date';{const P=T.filter(t=>(S.fy||{})[t.b?t.b.gid:t.d.gid]==null);if(byD&&P.length&&!fyOn)setTimeout(()=>fyLoad(P),0)}T.sort(byD?(a,b)=>(tY(a)||9999)-(tY(b)||9999)||(a.n||999)-(b.n||999):(a,b)=>(a.n||999)-(b.n||999)||(tY(a)||9999)-(tY(b)||9999));const max=Math.max(0,...T.map(t=>t.n||0)),miss=[];for(let i=1;i<=max;i++)if(!have.has(i))miss.push(i);
  const read=own.filter(x=>x.b.seen).length,tile=t=>{const b=t.b,cv=b?b.po:t.d.po,st=b?(b.seen?'on':'own'):'none',ttl=b?nm(b):t.d.t;
   return`<button class="stile ${st} ${selOn(b?'i:'+b.id:'g:'+t.d.gid)?'pick':''}" data-act="sertap" data-n="${t.n||0}" ${b?`data-id="${esc(b.id)}"`:`data-gid="${esc(t.d.gid)}"`} aria-label="${esc(ttl)}">${cv?`<img loading="lazy" src="${esc(cv)}" alt="">`:`<span class="sph">${esc(ttl)}</span>`}${st=='on'?'<i class="sok">✓</i>':''}<span class="sinf" data-act="serinfo" ${b?`data-id="${esc(b.id)}"`:`data-gid="${esc(t.d.gid)}"`} aria-label="Voir la fiche">i</span><small>${[t.n?'T'+t.n:'',tY(t)||''].filter(Boolean).join(' · ')||esc(ttl)}</small></button>`};
  return`<div class="det"><button data-act="back">← Retour</button><h2 style="margin:12px 0 4px">📚 ${esc(V.s)}</h2>
-<p class="mu">${own.length} tome${own.length>1?'s':''} dans ta liste · ${read} lu${read>1?'s':''}${max?` · ${max} tomes connus`:''}${miss.length?`<br>Tomes manquants : ${miss.length>40?miss.length+' tomes':miss.join(', ')}`:''}</p>
-<p class="mu" style="font-size:12px">Couleurs vives : lu. Couleurs pâles : à lire. Touche une couverture pour la marquer lue ou non. ⓘ ouvre sa fiche. Appui long : changer son numéro (ou le retirer de la série).</p>
-<div class="srt"><button data-act="bkadd">➕ Ajouter ${V.bd?'des BD':'des livres'}</button><button class="${byD?'on':''}" data-act="sersort" data-v="date">📅 Date de sortie</button>${fyOn?'<span class="mu" style="font-size:12px;align-self:center">recherche des dates…</span>':''}<button class="${byD?'':'on'}" data-act="sersort" data-v="num">#️⃣ Numéro de tome</button>${selBtn()}</div><div class="sgrid">${T.map(tile).join('')}</div></div>`}
+${scHead(V,own,read)||`<p class="mu">${own.length} tome${own.length>1?'s':''} dans ta liste · ${read} lu${read>1?'s':''}${max?` · ${max} tomes connus`:''}${miss.length?`<br>Tomes manquants : ${miss.length>40?miss.length+' tomes':miss.join(', ')}`:''}</p>`}
+${scTools(V,own)}${S.serV!='grid'&&scGet(V)&&scGet(V).L.length?scListHtml(V,own)+'</div>':`<p class="mu" style="font-size:12px">Couleurs vives : lu. Couleurs pâles : à lire. Touche une couverture pour la marquer lue ou non. ⓘ ouvre sa fiche. Appui long : changer son numéro (ou le retirer de la série).</p>
+<div class="srt"><button data-act="bkadd">➕ Ajouter ${V.bd?'des BD':'des livres'}</button><button class="${byD?'on':''}" data-act="sersort" data-v="date">📅 Date de sortie</button>${fyOn?'<span class="mu" style="font-size:12px;align-self:center">recherche des dates…</span>':''}<button class="${byD?'':'on'}" data-act="sersort" data-v="num">#️⃣ Numéro de tome</button>${selBtn()}</div><div class="sgrid">${T.map(tile).join('')}</div></div>`}`}
 /* ===== Étagères par sujet (livres seulement) : Gemini range chaque livre dans les sujets de la liste ; corrections à la main gardées ===== */
 const SJ0=['Romans policiers et thrillers','Science-fiction et fantasy','Romans et littérature','Couple et relations','Développement personnel','Psychologie','Persuasion et manipulation','Éducation et enfants','Santé et bien-être','Alimentation et cuisine','Spiruline','Champignons','Sport','Spiritualité et religion','Philosophie','Préhistoire','Histoire de France','Histoire européenne','Histoire mondiale','Seconde Guerre mondiale','Nazisme','Résistance','De Gaulle','Biographies et témoignages','Sciences','Société et politique','Art et culture','Humour','Jardinage','Nature','Voyages','Économie et argent','Vente','Travail et entreprise'];
 const sjList=()=>S.subj&&Array.isArray(S.subj.l)?S.subj.l:SJ0;
@@ -3312,7 +3405,7 @@ document.addEventListener('click',async ev=>{
  else if(a=='shdel'){shelfDel(d.s);return}
  else if(a=='shren'){shelfRen(d.s);return}
  else if(a=='shelf'){view.shFrom=view.mPrev;view.shelf=1;view.shEd=null;view.open=null;view.ser=null;view.add=0;view.sel=null;top=1}
- else if(a=='ser'){view.ssel=null;view.fy=scrollY;view.ser=d.kind=='tv'?{s:d.s,kind:'tv'}:d.mu?{s:d.s,kind:'m',mu:1}:d.cid?{s:d.s,cid:+d.cid,kind:'m'}:{s:d.s,bd:+d.bd||0};top=1}
+ else if(a=='ser'){view.ssel=null;view.scMiss=0;view.fy=scrollY;view.ser=d.kind=='tv'?{s:d.s,kind:'tv'}:d.mu?{s:d.s,kind:'m',mu:1}:d.cid?{s:d.s,cid:+d.cid,kind:'m'}:{s:d.s,bd:+d.bd||0};top=1}
  else if(a=='serinfo'){{const g=el.closest('.sgrid');if(g)view.ids=[...g.querySelectorAll('.stile[data-id]')].map(x=>x.dataset.id)}view.serBack={ser:view.ser,open:view.open,y:scrollY};view.ser=null;if(d.id){view.open=d.id;view.s=null;view.tab=null;top=1}else if(d.gid)return openBook(d.gid);else if(d.tm)return openMovie(d.tm);else{view.serBack=null}}
  else if(a=='unitap'){if(d.id){{const g=el.closest('.sgrid');if(g)view.ids=[...g.querySelectorAll('.stile[data-id]')].map(x=>x.dataset.id)}view.serBack={ser:view.ser,open:view.open,y:scrollY};view.ser=null;view.open=d.id;view.s=null;view.tab=null;top=1}else if(d.tm){const n0=Object.keys(S.shows).length;await addTv(d.tm,d.tn,1);const o=Object.values(S.shows).find(x=>x.tmdbtv==d.tm);if(o&&Object.keys(S.shows).length==n0){view.serBack={ser:view.ser,open:view.open,y:scrollY};view.ser=null;view.open=o.id;view.s=null;view.tab=null;render(1);return}render();return}}
  else if(a=='uniset'){view.spid=d.id;view.menu='unipick';renderMenu();return}
@@ -3336,6 +3429,8 @@ document.addEventListener('click',async ev=>{
  else if(a=='sselx'){view.ssel=null}
  else if(a=='sselgo'){selRemove();return}
  else if(a=='sersort'){S.serSort=d.v;save()}
+ else if(['scv','scmiss','scre','scadd','scfr'].includes(a)){const V=view.ser;if(!V||V.kind)return;const ky=scrollY,own=Object.values(BK()).map(b=>({b,n:(serOf(b)||{}).n||0,o:serOf(b)})).filter(x=>x.o&&norm(x.o.s)==norm(V.s)&&!!x.b.bd==!!V.bd);
+  if(a=='scv'){S.serV=d.v=='grid'?'grid':'list';save()}else if(a=='scmiss')view.scMiss=d.v=='1'?1:0;else if(a=='scre'){scSt[scK(V)]=0;scLoad(V,1)}else if(a=='scadd'){const c=scGet(V),e=c&&c.L[+d.i];if(!e||el.disabled)return;el.disabled=true;el.textContent='⏳';scAdd(V,e);return}else if(a=='scfr'){if(el.disabled)return;el.disabled=true;scFr(V,own);return}render();scrollTo(0,ky);return}
  else if(a=='sertap'){if(d.id){const b=BK()[d.id];if(!b)return;b.seen=b.seen?0:1;rdSet(b);b.mod=Date.now();logEv(b,b.seen?'Lu':'Pas encore lu');save();schedSync();render();return}
   if(d.gid){const gid=d.gid;await addBook(gid,view.ser&&view.ser.bd?1:0,1);const b=BK()['b'+gid];if(b){b.seen=1;rdSet(b);b.mod=Date.now();save();schedSync();render()}return}}
  else if(a=='serset'){view.spid=d.id;view.menu='serpick';renderMenu();return}
