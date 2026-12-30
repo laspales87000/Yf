@@ -292,6 +292,7 @@ body.selm header #cl,body.selm header [data-act=sq]{display:none}
 @media(min-width:561px){#hd h1.cas[data-n="6"]{max-width:none;flex:0 1 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}#hd h1.cas[data-n="6"] .cat{padding:2px 5px 0}}@media(max-width:560px){#hd h1.cas[data-n="6"]{max-width:266px;gap:3px}#hd h1.cas[data-n="6"] .cat .cl{display:none}#hd h1.cas[data-n="6"] .cat svg{width:26px;height:26px}}
 .skbar{height:8px;border-radius:4px;background:var(--bd,#8884);margin:6px 0 8px;overflow:hidden}.skbar b{display:block;height:100%;background:var(--ac)}.skst{font-size:13px}.skv{flex-wrap:wrap;margin:8px 0}.skfr{display:block;margin:6px 0 4px}.skl{margin-top:6px}.skr{display:flex;align-items:center;gap:10px;border-bottom:1px solid #8883}.skm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;padding:10px 2px;text-align:left;color:var(--tx);border-radius:0;box-shadow:none}.skn{flex:none;width:32px;height:32px;border-radius:50%;background:#8883;display:grid;place-items:center;font-size:13px;color:var(--mu)}.skr.own .skn{background:var(--ac);color:var(--on)}.skt{flex:1;min-width:0}.skt b{display:block;font-weight:500;font-size:15px;line-height:1.25}.skt small{color:var(--mu);font-size:12.5px}.skr.miss .skt b{color:var(--mu)}.skok{flex:none;color:var(--ac);font-size:12.5px}.skad{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ac);background:none;color:var(--ac);font-size:20px;padding:0;display:grid;place-items:center;box-shadow:none}
 .skg{position:relative}.skgi{position:relative;background:none;padding:0;border-radius:6px;box-shadow:none;display:block;width:100%}.skgp{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:19px;font-weight:400;box-shadow:0 1px 4px #0008}
+.skpb{background:#8883;border-radius:6px;padding:1px 6px;color:var(--tx);white-space:nowrap}.skeh{color:var(--ac)}
 </style></head><body>
 <script>try{if(localStorage.getItem('yf_lk')=='1'){const d=document.createElement('div');d.id='lockS';d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#ff8800';document.body.appendChild(d)}}catch(e){}</script>
 <header id="hd">
@@ -766,6 +767,7 @@ const LGS=['fr','en','es','it','de','pt','nl','pl'],LORD=['de','en','es','fr','i
 const DEVL=(()=>{const l=(navigator.language||'fr').slice(0,2).toLowerCase();return LGS.includes(l)?l:'fr'})();
 const LANG=()=>S.lang||DEVL,LOCL=()=>LOC[LANG()];
 const DICT=`Mes séries|My shows|Mis series|Le mie serie|Meine Serien|Minhas séries|Mijn series|Moje seriale
+Éditeur inconnu|Unknown publisher|Editorial desconocida|Editore sconosciuto|Unbekannter Verlag|Editora desconhecida|Onbekende uitgever|Nieznany wydawca
 ⬇️ Plus récents d’abord|⬇️ Newest first|⬇️ Más recientes primero|⬇️ Prima i più recenti|⬇️ Neueste zuerst|⬇️ Mais recentes primeiro|⬇️ Nieuwste eerst|⬇️ Najnowsze najpierw
 ⬆️ Plus anciens d’abord|⬆️ Oldest first|⬆️ Más antiguos primero|⬆️ Prima i più vecchi|⬆️ Älteste zuerst|⬆️ Mais antigos primeiro|⬆️ Oudste eerst|⬆️ Najstarsze najpierw
 Hors-série|Specials|Fuera de serie|Fuori serie|Sonderbände|Fora de série|Buiten de reeks|Wydania specjalne
@@ -1651,26 +1653,29 @@ async function scFind(s){const r=await fetch(WDA+'?action=wbsearchentities&forma
  const Q=((await r.json()).search||[]).map(x=>x.id).filter(x=>/^Q\d{1,12}$/.test(x));if(!Q.length)return'';
  const B=await wdSp(`SELECT ?s (COUNT(DISTINCT ?a) AS ?c) WHERE{VALUES ?s{${Q.map(q=>'wd:'+q).join(' ')}}{?a wdt:P179 ?s}UNION{?a wdt:P361 ?s}}GROUP BY ?s`);
  const C={};for(const b of B){const q=wdId(b.s&&b.s.value);if(q)C[q]=+(b.c&&b.c.value)||0}let best='',bc=1;for(const q of Q)if((C[q]||0)>bc){best=q;bc=C[q]}return best}
-async function scAlbums(q){const B=await wdSp(`SELECT ?a ?fr ?en ?n ?d ?isbn WHERE{{?a p:P179 ?st.?st ps:P179 wd:${q}.}UNION{?a p:P361 ?st.?st ps:P361 wd:${q}.}OPTIONAL{?st pq:P1545 ?n}OPTIONAL{?a wdt:P577 ?d}OPTIONAL{?a wdt:P212 ?isbn}OPTIONAL{?a rdfs:label ?fr FILTER(lang(?fr)='fr')}OPTIONAL{?a rdfs:label ?en FILTER(lang(?en)='en')}FILTER NOT EXISTS{?a wdt:P31 ?ty.VALUES ?ty{wd:Q11424 wd:Q202866 wd:Q7889 wd:Q5398426 wd:Q24856 wd:Q1261214 wd:Q506240 wd:Q21191270}}}LIMIT 1500`);
- const M={};for(const b of B){const id=wdId(b.a&&b.a.value);if(!id)continue;const v=k=>String((b[k]||{}).value||'').trim(),e=M[id]=M[id]||{q:id,n:0,t:'',en:'',y:0,isbn:'',fr:0};
+async function scAlbums(q){const B=await wdSp(`SELECT ?a ?fr ?en ?n ?d ?isbn ?pl WHERE{{?a p:P179 ?st.?st ps:P179 wd:${q}.}UNION{?a p:P361 ?st.?st ps:P361 wd:${q}.}OPTIONAL{?st pq:P1545 ?n}OPTIONAL{?a wdt:P577 ?d}OPTIONAL{?a wdt:P212 ?isbn}OPTIONAL{?a wdt:P123 ?p.?p rdfs:label ?pl FILTER(lang(?pl)='fr')}OPTIONAL{?a rdfs:label ?fr FILTER(lang(?fr)='fr')}OPTIONAL{?a rdfs:label ?en FILTER(lang(?en)='en')}FILTER NOT EXISTS{?a wdt:P31 ?ty.VALUES ?ty{wd:Q11424 wd:Q202866 wd:Q7889 wd:Q5398426 wd:Q24856 wd:Q1261214 wd:Q506240 wd:Q21191270}}}LIMIT 1500`);
+ const M={};for(const b of B){const id=wdId(b.a&&b.a.value);if(!id)continue;const v=k=>String((b[k]||{}).value||'').trim(),e=M[id]=M[id]||{q:id,n:0,t:'',en:'',y:0,isbn:'',fr:0,P:[]};if(v('pl')&&!e.P.includes(v('pl').slice(0,60)))e.P.push(v('pl').slice(0,60));
   const n=parseInt(v('n'),10);if(n>0&&n<1000&&/^\d+$/.test(v('n'))&&(!e.n||n<e.n))e.n=n;const y=+v('d').slice(0,4)||0;if(y>1800&&(!e.y||y<e.y))e.y=y;
   if(v('fr')&&!e.t){e.t=v('fr').slice(0,200);e.fr=1}if(v('en')&&!e.en)e.en=v('en').slice(0,200);if(!e.isbn&&v('isbn'))e.isbn=v('isbn').replace(/[^0-9X]/gi,'').slice(0,13)}
  let L=Object.values(M).map(e=>({...e,t:e.t||e.en})).filter(e=>e.t&&!/^Q\d+$/.test(e.t));
+ {const Y={};for(const e of L)if(e.P.length==1&&e.y){const r=Y[e.P[0]]=Y[e.P[0]]||[e.y,e.y];r[0]=Math.min(r[0],e.y);r[1]=Math.max(r[1],e.y)}
+  for(const e of L){let p=e.P[0]||'';if(e.P.length>1&&e.y){const dz=x=>!Y[x]?1e4:e.y<Y[x][0]?Y[x][0]-e.y:e.y>Y[x][1]?e.y-Y[x][1]:0;p=[...e.P].sort((a,b)=>dz(a)-dz(b)||(Y[a]?Y[a][0]:1e4)-(Y[b]?Y[b][0]:1e4))[0]}e.pub=p;delete e.P}}
  const byN={};for(const e of L)if(e.n){const o=byN[e.n];if(!o||(e.fr&&!o.fr)||(e.fr==o.fr&&(e.y||9999)<(o.y||9999)))byN[e.n]=e}
  const N=Object.values(byN).sort((a,b)=>a.n-b.n),U=L.filter(e=>!e.n).sort((a,b)=>(a.y||9999)-(b.y||9999)||a.t.localeCompare(b.t,'fr'));
  return N.length>=2?[...N,...U.slice(0,60)]:U.length>=2?U.slice(0,300):[]}
 async function scLoad(V,force){const k=scK(V);if(scSt[k]=='busy')return;if(!force&&scSt[k])return;if(!netOk(1)){scSt[k]='err';return}scSt[k]='busy';
  try{const c=scGet(V);let q=c&&c.q;if(!q||force&&!c.L.length)q=await scFind(V.s);const L=q?await scAlbums(q):[];S.serCat=S.serCat||{};
   const ks=Object.keys(S.serCat);if(ks.length>60)delete S.serCat[ks.sort((a,b)=>(S.serCat[a].at||0)-(S.serCat[b].at||0))[0]];
-  S.serCat[k]={q:q||'',at:Date.now(),L:L.slice(0,400)};scSt[k]=L.length?'ok':'none';save();if(force)toast(L.length?'✓ '+L.length+' '+scW(V)[1]+' trouvés':'Série complète introuvable')}
+  S.serCat[k]={v:2,q:q||'',at:Date.now(),L:L.slice(0,400)};scSt[k]=L.length?'ok':'none';save();if(force)toast(L.length?'✓ '+L.length+' '+scW(V)[1]+' trouvés':'Série complète introuvable')}
  catch(e){scSt[k]='err';if(force)toast('Connexion impossible')}
  if(view.ser&&scK(view.ser)==k){const y=scrollY;render();scrollTo(0,y)}}
 /* Retrouver mes albums dans la liste complète : numéro, ISBN, ou titre (français ou anglais, sans le nom de la série) */
 function scMatch(V,L,own){const sk=norm(V.s),nt=s=>{let x=norm(s);if(sk&&x.startsWith(sk+' '))x=x.slice(sk.length+1);return x.replace(/\b(tome|t|album|vol|volume|n|no)\s*\d+\b/g,' ').replace(/^(\d+\s)+/,'').replace(/\s+/g,' ').trim()};
  const used=new Set(),R=L.map(()=>null),put=(i,x)=>{R[i]=x;used.add(x.b.id)};
- L.forEach((e,i)=>{if(!e.n)return;const x=own.find(x=>!used.has(x.b.id)&&x.n==e.n);if(x)put(i,x)});
  L.forEach((e,i)=>{if(R[i]||!e.isbn)return;const x=own.find(x=>!used.has(x.b.id)&&String(x.b.isbn||'').replace(/[^0-9X]/gi,'')==e.isbn);if(x)put(i,x)});
- L.forEach((e,i)=>{if(R[i])return;const T=[nt(e.t),nt(e.en)].filter(s=>s.length>=3);const x=own.find(x=>!used.has(x.b.id)&&(!x.n||!e.n)&&[x.b.name,x.b.ot].some(t=>t&&T.includes(nt(t))));if(x)put(i,x)});
+ L.forEach((e,i)=>{if(R[i])return;const T=[nt(e.t),nt(e.en)].filter(s=>s.length>=3);const x=own.find(x=>!used.has(x.b.id)&&[x.b.name,x.b.ot].some(t=>t&&T.includes(nt(t))));if(x)put(i,x)});
+ const known=new Set(L.flatMap(e=>[nt(e.t),nt(e.en)]).filter(s=>s.length>=3));
+ L.forEach((e,i)=>{if(R[i]||!e.n)return;const x=own.find(x=>!used.has(x.b.id)&&x.n==e.n&&![x.b.name,x.b.ot].some(t=>t&&known.has(nt(t))));if(x)put(i,x)});
  return{R,rest:own.filter(x=>!used.has(x.b.id))}}
 const scFrN=(L,R)=>L.reduce((n,e,i)=>n+(R[i]&&e.fr&&norm(R[i].b.name)!=norm(e.t)?1:0),0);
 /* Ordre (plus récents d'abord par défaut) et hors-série à part */
@@ -1683,11 +1688,13 @@ function scTools(V,own){const c=scGet(V),k=scK(V),st=scSt[k],list=S.serV!='grid'
 ${ok?`<div class="srt skv"><button class="${list?'on':''}" data-act="scv" data-v="list">☰ Liste</button><button class="${list?'':'on'}" data-act="scv" data-v="grid">▦ Couvertures</button><button data-act="scord">${nw?'⬇️ Plus récents d’abord':'⬆️ Plus anciens d’abord'}</button><button class="${view.scMiss?'':'on'}" data-act="scmiss" data-v="0">Tout · ${c.L.length}</button><button class="${view.scMiss?'on':''}" data-act="scmiss" data-v="1">Manquants · ${M}</button>${list?'':selBtn()}</div>`:''}
 ${fr?`<button class="lnk2 skfr" data-act="scfr">🇫🇷 Mettre en français les titres et couvertures de mes ${w[1]} : ${fr}</button>`:''}`}
 const scFoot=w=>`<p class="mu" style="font-size:11px;margin-top:10px">Liste des ${w[1]} : Wikidata (Wikipédia). <button class="lnk2" data-act="scre" style="font-size:11px">🔄 Mettre à jour</button></p>`;
-function scListHtml(V,own){const c=scGet(V),w=scW(V),{R,rest}=scMatch(V,c.L,own),{N,H}=scParts(c),day=new Date().getFullYear();
+function scPubs(c){const N=c.L.map((e,i)=>i).filter(i=>c.L[i].n).sort((a,b)=>c.L[a].n-c.L[b].n),P=new Set(N.map(i=>c.L[i].pub).filter(Boolean));if(P.size<2)return null;const pn={},cnt={},runs=[];
+ for(const i of N){const p=c.L[i].pub||'';if(p){cnt[p]=(cnt[p]||0)+1;pn[i]=cnt[p]}const last=runs[runs.length-1];if(last&&last.p==p)last.I.push(i);else runs.push({p,I:[i]})}return{pn,runs}}
+function scListHtml(V,own){const c=scGet(V),w=scW(V),{R,rest}=scMatch(V,c.L,own),{N,H}=scParts(c),day=new Date().getFullYear(),PB=scPubs(c);
  const row=i=>{const e=c.L[i],x=R[i];if(view.scMiss&&x)return'';const b=x&&x.b,soon=e.y>day;
-  return`<div class="skr ${b?'own':'miss'} ${b&&b.seen?'rd':''}">${b?`<button class="skm" data-act="serinfo" data-id="${esc(b.id)}" aria-label="Voir la fiche">`:'<div class="skm">'}<span class="skn">${e.n||'HS'}</span><span class="skt"><b>${esc(e.t)}</b><small>${e.y?e.y+(soon?' · à paraître':''):''}</small></span>${b?`<span class="skok">${b.seen?'✓ lu':'✓ dans ta liste'}</span></button>`:'</div>'}${b?'':`<button class="skad" data-act="scadd" data-i="${i}" aria-label="Ajouter « ${esc(e.t)} »">＋</button>`}</div>`};
+  return`<div class="skr ${b?'own':'miss'} ${b&&b.seen?'rd':''}">${b?`<button class="skm" data-act="serinfo" data-id="${esc(b.id)}" aria-label="Voir la fiche">`:'<div class="skm">'}<span class="skn">${e.n||'HS'}</span><span class="skt"><b>${esc(e.t)}</b><small>${e.y?e.y+(soon?' · à paraître':''):''}${PB&&e.pub?`${e.y?' · ':''}<span class="skpb">${esc(e.pub)}${PB.pn[i]?' n°'+PB.pn[i]:''}</span>`:''}</small></span>${b?`<span class="skok">${b.seen?'✓ lu':'✓ dans ta liste'}</span></button>`:'</div>'}${b?'':`<button class="skad" data-act="scadd" data-i="${i}" aria-label="Ajouter « ${esc(e.t)} »">＋</button>`}</div>`};
  const oth=view.scMiss?'':rest.map(x=>`<div class="skr own ${x.b.seen?'rd':''}"><button class="skm" data-act="serinfo" data-id="${esc(x.b.id)}"><span class="skn">${x.n||'•'}</span><span class="skt"><b>${esc(nm(x.b))}</b><small>${esc(yr(x.b.date))}</small></span><span class="skok">${x.b.seen?'✓ lu':'✓ dans ta liste'}</span></button></div>`).join('');
- const body=N.map(row).join(''),hs=H.map(row).join('');
+ let body;if(PB){const nw=S.serOrd!='old',G=nw?[...PB.runs].reverse():PB.runs;body=G.map(g=>{const I=nw?[...g.I].reverse():g.I,h=I.map(row).join('');if(!h)return'';const ys=g.I.map(i=>c.L[i].y).filter(Boolean),a=Math.min(...ys),z=Math.max(...ys);return`<h4 class="shd skeh">${esc(g.p||'Éditeur inconnu')}${ys.length?' · '+(a==z?a:a+' – '+z):''}</h4>${h}`}).join('')}else body=N.map(row).join('');const hs=H.map(row).join('');
  return`<div class="skl">${body||`<p class="mu">Tu as tous les ${w[1]} de la série 🎉</p>`}${hs?`<h4 class="shd">Hors-série</h4>${hs}`:''}${oth?`<h4 class="shd">Autres ${w[1]} de ta liste dans cette série</h4>${oth}`:''}</div>${scFoot(w)}`}
 /* Couvertures : tous les albums ; les miens comme avant (toucher = lu / pas lu), les autres pâles avec ＋ */
 function scGridHtml(V,own){const c=scGet(V),w=scW(V),{R,rest}=scMatch(V,c.L,own),{N,H}=scParts(c);setTimeout(()=>scCovLoad(V),0);
@@ -1724,7 +1731,7 @@ async function scFr(V,own){const c=scGet(V);if(!c)return;const{R}=scMatch(V,c.L,
   if(u&&BK()[b.id]===b&&b.trBy=='wd'){b.poO=b.poO||b.po||'';b.po=u;b.mod=Date.now();n++}await sleep(250)}
  if(n){save();schedSync();toast('🖼️ '+n+' couverture'+(n>1?'s':'')+' française'+(n>1?'s':'')+' trouvée'+(n>1?'s':''));if(view.ser){const y=scrollY;render();scrollTo(0,y)}}}
 function serHtml(){if(view.ser.kind=='m')return sagaHtml();if(view.ser.kind=='tv')return uniHtml();const V=view.ser,k=norm(V.s),own=Object.values(BK()).map(b=>({b,n:(serOf(b)||{}).n||0,o:serOf(b)})).filter(x=>x.o&&norm(x.o.s)==k);
- const F=null;{const c=scGet(V);if(!c||Date.now()-(c.at||0)>30*864e5)setTimeout(()=>scLoad(V),0)}
+ const F=null;{const c=scGet(V);if(!c||c.v!=2||Date.now()-(c.at||0)>30*864e5)setTimeout(()=>scLoad(V),0)}
  const have=new Set(own.map(x=>x.n).filter(Boolean)),gids=new Set(own.map(x=>x.b.gid)),T=own.map(x=>({b:x.b,n:x.n})),seenN=new Set(have);
  for(const f0 of F||[]){const fx=(S.serFix||{})[f0.d.gid],f=fx!=null?{d:f0.d,n:fx}:f0;if(f.n<0||gids.has(f.d.gid)||(f.n&&seenN.has(f.n)))continue;if(f.n)seenN.add(f.n);T.push({d:f.d,n:f.n})}
  const tY=t=>{const g=t.b?t.b.gid:t.d.gid,f=(S.fy||{})[g];return f>0?f:+yr(t.b?t.b.date:t.d.y)||0},byD=(S.serSort||'date')=='date';{const P=T.filter(t=>(S.fy||{})[t.b?t.b.gid:t.d.gid]==null);if(byD&&P.length&&!fyOn)setTimeout(()=>fyLoad(P),0)}T.sort(byD?(a,b)=>(tY(a)||9999)-(tY(b)||9999)||(a.n||999)-(b.n||999):(a,b)=>(a.n||999)-(b.n||999)||(tY(a)||9999)-(tY(b)||9999));const max=Math.max(0,...T.map(t=>t.n||0)),miss=[];for(let i=1;i<=max;i++)if(!have.has(i))miss.push(i);
